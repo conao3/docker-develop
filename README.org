@@ -1,46 +1,98 @@
+#+title: docker-develop
 #+author: conao3
-#+date: <2020-03-20 Fri>
 
-[[https://github.com/conao3/docker-develop][https://raw.githubusercontent.com/conao3/files/master/blob/headers/png/docker-develop.png]]
 [[https://github.com/conao3/docker-develop/blob/master/LICENSE][https://img.shields.io/github/license/conao3/docker-develop.svg?style=flat-square]]
 [[https://github.com/conao3/docker-develop/releases][https://img.shields.io/github/tag/conao3/docker-develop.svg?style=flat-square]]
-[[https://github.com/conao3/docker-develop/actions][https://img.shields.io/badge/patreon-become%20a%20patron-orange.svg?logo=patreon&style=flat-square]]
-[[https://twitter.com/conao_3][https://img.shields.io/badge/twitter-@conao__3-blue.svg?logo=twitter&style=flat-square]]
-[[https://conao3-support.slack.com/join/shared_invite/enQtNjUzMDMxODcyMjE1LWUwMjhiNTU3Yjk3ODIwNzAxMTgwOTkxNmJiN2M4OTZkMWY0NjI4ZTg4MTVlNzcwNDY2ZjVjYmRiZmJjZDU4MDE][https://img.shields.io/badge/chat-on_slack-blue.svg?logo=slack&style=flat-square]]
 
-* Table of Contents
-- [[#description][Description]]
-- [[#install][Install]]
-- [[#usage][Usage]]
-- [[#information][Information]]
-  - [[#community][Community]]
-  - [[#contribution][Contribution]]
-  - [[#license][License]]
-  - [[#author][Author]]
+* Overview
 
-* Description
-Dockerfiles for my development.
+A collection of Docker-based development environments built on Arch Linux. Each environment is pre-configured with language-specific toolchains and integrates seamlessly with your local configuration files.
 
-* Install
+* Available Environments
+
+| Service   | Description                      |
+|-----------+----------------------------------|
+| elisp     | Emacs Lisp development           |
+| python    | Python development               |
+| go        | Go development                   |
+| cpp       | C++ development                  |
+| lisp      | Common Lisp development          |
+| php       | PHP development                  |
+| cs        | C# development (.NET)            |
+| fs        | F# development (.NET)            |
+| org       | Org mode document processing     |
+| atcoder   | Competitive programming setup    |
+| util      | General utilities and tools      |
+
+* Requirements
+
+- Docker
+- Docker Compose
+- Make
+- X11 (for GUI application support)
+
+* Installation
+
+Clone the repository:
+
+#+begin_src shell
+git clone https://github.com/conao3/docker-develop.git
+cd docker-develop
+#+end_src
+
+Build all images:
+
+#+begin_src shell
+make build
+#+end_src
 
 * Usage
 
-* Information
-** Community
-All feedback and suggestions are welcome!
+Start all services:
 
-You can use github issues, but you can also use [[https://conao3-support.slack.com/join/shared_invite/enQtNjUzMDMxODcyMjE1LWUwMjhiNTU3Yjk3ODIwNzAxMTgwOTkxNmJiN2M4OTZkMWY0NjI4ZTg4MTVlNzcwNDY2ZjVjYmRiZmJjZDU4MDE][Slack]]
-if you want a more casual conversation.
+#+begin_src shell
+make up
+#+end_src
 
-** Contribution
-We welcome PR!
+Enter a specific environment:
 
-** License
-#+begin_example
-  MIT License
-  Copyright (c) Naoya Yamashita - https://conao3.com
-  https://github.com/conao3/docker-develop/blob/master/LICENSE
-#+end_example
+#+begin_src shell
+make elisp    # Enter Emacs Lisp environment
+make python   # Enter Python environment
+make go       # Enter Go environment
+#+end_src
 
-** Author
-- Naoya Yamashita ([[https://github.com/conao3][conao3]])
+Stop all services:
+
+#+begin_src shell
+make down
+#+end_src
+
+Rebuild images from scratch:
+
+#+begin_src shell
+make clean
+REBUILD=1 make build
+#+end_src
+
+* Volume Mounts
+
+The containers mount several host directories to preserve your configuration and provide access to your projects:
+
+- =~/.config= - Application configuration
+- =~/.emacs.d= - Emacs configuration
+- =~/.ssh= - SSH keys
+- =~/.gnupg= - GPG keys
+- =~/dev= - Development projects
+
+* Contributing
+
+Contributions are welcome. Feel free to open issues or submit pull requests.
+
+* License
+
+MIT License. See [[https://github.com/conao3/docker-develop/blob/master/LICENSE][LICENSE]] for details.
+
+* Author
+
+Naoya Yamashita ([[https://github.com/conao3][conao3]])
