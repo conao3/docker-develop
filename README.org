@@ -1,8 +1,14 @@
-#+title: docker-develop
 #+author: conao3
 
-[[https://github.com/conao3/docker-develop/blob/master/LICENSE][https://img.shields.io/github/license/conao3/docker-develop.svg?style=flat-square]]
-[[https://github.com/conao3/docker-develop/releases][https://img.shields.io/github/tag/conao3/docker-develop.svg?style=flat-square]]
+#+html: <p align="center"><img src="docs/assets/banner.png" alt="docker-develop: Ready-made Docker development environments for many languages on Arch Linux" width="880"></p>
+
+#+html: <p align="center"><strong>Ready-made Docker development environments for many languages on Arch Linux</strong></p>
+
+#+html: <p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/docker-develop" alt="License"></a> <a href="https://github.com/conao3/docker-develop/stargazers"><img src="https://img.shields.io/github/stars/conao3/docker-develop?style=flat" alt="GitHub stars"></a></p>
+
+#+html: <p align="center"><a href="#installation">Install</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
+
+#+html: <h1>docker-develop</h1>
 
 * Overview
 
